@@ -20,9 +20,9 @@ npm run build
 
 ## GitHub Pages 部署
 
-將此專案推送至 GitHub 的 `main` 分支後，`.github/workflows/deploy.yml` 會自動建置並部署網站。
-在 GitHub repository 的 **Settings → Pages** 將部署來源設為 **GitHub Actions**。
-工作流程亦會嘗試自動啟用 Pages；部署完成後可在同一頁查看網站網址。
+先在 GitHub repository 的 **Settings → Pages** 將部署來源設為 **GitHub Actions**。
+之後推送至 `main` 分支時，`.github/workflows/deploy.yml` 會自動測試、建置並部署網站；
+部署完成後可在 Pages 設定頁查看網站網址。
 
 ## 公告模板代碼
 

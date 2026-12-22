@@ -20,6 +20,8 @@ npm run build
 
 ## GitHub Pages 部署
 
+網站：[潛水艇收益分配所](https://regg408.github.io/ff14-fc-submarine/)
+
 先在 GitHub repository 的 **Settings → Pages** 將部署來源設為 **GitHub Actions**。
 之後推送至 `main` 分支時，`.github/workflows/deploy.yml` 會自動測試、建置並部署網站；
 部署完成後可在 Pages 設定頁查看網站網址。

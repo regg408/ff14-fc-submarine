@@ -8,6 +8,9 @@ export interface Distribution {
   memberCount: number;
   share: number;
   remainder: number;
+  distributionPool: number;
+  guildFund: number;
+  bonusPercentage: number;
   itemTotals: Record<ItemId, number>;
 }
 
@@ -15,6 +18,7 @@ export function calculateDistribution(
   quantities: ItemQuantities,
   memberCount: number,
   roundingUnit: RoundingUnit,
+  bonusPercentage = 100,
 ): Distribution {
   const itemTotals = Object.fromEntries(
     salvagedItems.map((item) => [
@@ -24,13 +28,19 @@ export function calculateDistribution(
   ) as Record<ItemId, number>;
   const total = Object.values(itemTotals).reduce((sum, itemTotal) => sum + itemTotal, 0);
   const validMemberCount = Math.max(1, Math.floor(memberCount));
-  const share = Math.floor(total / validMemberCount / roundingUnit) * roundingUnit;
+  const validBonusPercentage = Math.min(100, Math.max(0, bonusPercentage));
+  const distributionPool = Math.floor(total * validBonusPercentage / 100);
+  const share = Math.floor(distributionPool / validMemberCount / roundingUnit) * roundingUnit;
+  const guildFund = total - share * validMemberCount;
 
   return {
     total,
     memberCount: validMemberCount,
     share,
-    remainder: total - share * validMemberCount,
+    remainder: guildFund,
+    distributionPool,
+    guildFund,
+    bonusPercentage: validBonusPercentage,
     itemTotals,
   };
 }

@@ -20,12 +20,13 @@ export default function App() {
   const [quantities, setQuantities] = useState<ItemQuantities>(emptyQuantities);
   const [memberCount, setMemberCount] = useState(4);
   const [roundingUnit, setRoundingUnit] = useState<RoundingUnit>(10);
+  const [bonusPercentage, setBonusPercentage] = useState(50);
   const { template, setTemplate } = useAnnouncementTemplate();
   const [generatedReport, setGeneratedReport] = useState<string | null>(null);
 
   const distribution = useMemo(
-    () => calculateDistribution(quantities, memberCount, roundingUnit),
-    [quantities, memberCount, roundingUnit],
+    () => calculateDistribution(quantities, memberCount, roundingUnit, bonusPercentage),
+    [quantities, memberCount, roundingUnit, bonusPercentage],
   );
 
   function updateQuantity(itemId: keyof ItemQuantities, quantity: number) {
@@ -77,7 +78,7 @@ export default function App() {
           </p>
         </div>
 
-        <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <SummaryCard
             label="本次總收益"
             amount={distribution.total}
@@ -91,10 +92,16 @@ export default function App() {
             tone="blue"
           />
           <SummaryCard
-            label="未分配餘額"
-            amount={distribution.remainder}
+            label="公會資金"
+            amount={distribution.guildFund}
             icon={<Anchor size={18} />}
             tone="amber"
+          />
+          <SummaryCard
+            label={`分紅比例 · ${distribution.bonusPercentage}%`}
+            amount={distribution.distributionPool}
+            icon={<Sparkles size={18} />}
+            tone="teal"
           />
         </div>
 
@@ -103,12 +110,17 @@ export default function App() {
           <DistributionSettings
             memberCount={memberCount}
             roundingUnit={roundingUnit}
+            bonusPercentage={bonusPercentage}
             onMemberCountChange={(count) => {
               setMemberCount(count);
               setGeneratedReport(null);
             }}
             onRoundingUnitChange={(unit) => {
               setRoundingUnit(unit);
+              setGeneratedReport(null);
+            }}
+            onBonusPercentageChange={(percentage) => {
+              setBonusPercentage(percentage);
               setGeneratedReport(null);
             }}
           />

@@ -29,6 +29,7 @@ npm run build
 ## 公告模板代碼
 
 通用代碼：`{total-price}`、`{member-count}`、`{share-price}`、`{remaining-price}`、`{rounding-unit}`。
+分紅設定代碼：`{bonus-percentage}`、`{distribution-pool}`、`{guild-fund}`。
 
 每項物品有三種代碼，將下方物品代碼代入 `{item-id-price}`、`{item-id-count}` 或
 `{item-id-total-price}`：

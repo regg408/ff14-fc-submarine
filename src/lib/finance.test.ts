@@ -12,6 +12,9 @@ describe("calculateDistribution", () => {
       memberCount: 3,
       share: 9_330,
       remainder: 10,
+      distributionPool: 28_000,
+      guildFund: 10,
+      bonusPercentage: 100,
       itemTotals: {
         "salvaged-earring": 20_000,
         "salvaged-necklace": 0,
@@ -34,6 +37,15 @@ describe("calculateDistribution", () => {
 
   it("treats a non-positive member count as one", () => {
     expect(calculateDistribution(emptyQuantities, 0, 10).memberCount).toBe(1);
+  });
+
+  it("moves the non-bonus portion and rounding remainder to guild funds", () => {
+    const quantities = { ...emptyQuantities, "salvaged-earring": 1 };
+    const distribution = calculateDistribution(quantities, 3, 100, 70);
+
+    expect(distribution.distributionPool).toBe(7_000);
+    expect(distribution.share).toBe(2_300);
+    expect(distribution.guildFund).toBe(3_100);
   });
 });
 

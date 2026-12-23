@@ -85,6 +85,26 @@ button {
   background-color: #1e293b;
 }
 
+.dark .theme-switcher {
+  border-color: #475569;
+  background-color: #1e293b;
+}
+
+.dark .theme-switcher-option {
+  color: #e2e8f0;
+}
+
+.dark .theme-switcher-option:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.dark .theme-switcher-option[aria-pressed="true"] {
+  background-color: #115e59;
+  color: #99f6e4;
+  box-shadow: inset 0 0 0 1px #2dd4bf;
+}
+
 .field-input {
   width: 100%;
   border: 1px solid #e2e8f0;

@@ -5,9 +5,11 @@ import type { ItemQuantities } from "../types/items";
 export const defaultAnnouncementTemplate = `## 潛水艇收益分配
 
 - **總收益：** {total-price} gil
+- **分紅比例：** {bonus-percentage}%
+- **分紅池：** {distribution-pool} gil
 - **分配人數：** {member-count} 人
 - **每人可領：** {share-price} gil
-- **未分配餘額：** {remaining-price} gil（每人以 {rounding-unit} gil 為單位無條件捨去）
+- **公會資金：** {guild-fund} gil（包含未分紅及捨去餘額）
 
 ### 打撈明細
 
@@ -30,6 +32,9 @@ export function createTemplateValues(
     "member-count": String(distribution.memberCount),
     "share-price": formatGil(distribution.share),
     "remaining-price": formatGil(distribution.remainder),
+    "guild-fund": formatGil(distribution.guildFund),
+    "distribution-pool": formatGil(distribution.distributionPool),
+    "bonus-percentage": String(distribution.bonusPercentage),
     "rounding-unit": formatGil(roundingUnit),
   };
 

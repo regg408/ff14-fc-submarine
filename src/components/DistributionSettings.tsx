@@ -4,8 +4,10 @@ import type { RoundingUnit } from "../lib/finance";
 interface DistributionSettingsProps {
   memberCount: number;
   roundingUnit: RoundingUnit;
+  bonusPercentage: number;
   onMemberCountChange: (count: number) => void;
   onRoundingUnitChange: (unit: RoundingUnit) => void;
+  onBonusPercentageChange: (percentage: number) => void;
 }
 
 const roundingOptions: { unit: RoundingUnit; label: string }[] = [
@@ -17,8 +19,10 @@ const roundingOptions: { unit: RoundingUnit; label: string }[] = [
 export function DistributionSettings({
   memberCount,
   roundingUnit,
+  bonusPercentage,
   onMemberCountChange,
   onRoundingUnitChange,
+  onBonusPercentageChange,
 }: DistributionSettingsProps) {
   return (
     <section className="panel p-5 sm:p-6">
@@ -46,6 +50,32 @@ export function DistributionSettings({
           人
         </span>
       </div>
+      <label htmlFor="bonus-percentage" className="mt-5 block text-sm font-semibold text-slate-800">
+        分紅比例
+      </label>
+      <div className="relative mt-2">
+        <input
+          id="bonus-percentage"
+          className="field-input pr-14"
+          type="number"
+          min="0"
+          max="100"
+          step="1"
+          value={bonusPercentage}
+          onChange={(event) => {
+            const nextValue = Number(event.currentTarget.value);
+            onBonusPercentageChange(
+              Number.isFinite(nextValue) ? Math.min(100, Math.max(0, nextValue)) : 0,
+            );
+          }}
+        />
+        <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-slate-400">
+          %
+        </span>
+      </div>
+      <p className="mt-2 text-xs leading-relaxed text-slate-400">
+        剩餘 {(100 - bonusPercentage).toLocaleString("en-US")}% 作為公會資金。
+      </p>
       <div className="mt-5">
         <div className="text-sm font-semibold text-slate-800">每人金額進位方式</div>
         <div className="mt-2 grid grid-cols-3 gap-2">

@@ -78,7 +78,8 @@ export function AnnouncementPanel({
               <p>
                 通用：<code>{"{total-price}"}</code>、<code>{"{member-count}"}</code>、
                 <code>{"{share-price}"}</code>、<code>{"{remaining-price}"}</code>、
-                <code>{"{rounding-unit}"}</code>
+                <code>{"{guild-fund}"}</code>、<code>{"{distribution-pool}"}</code>、
+                <code>{"{bonus-percentage}"}</code>、<code>{"{rounding-unit}"}</code>
               </p>
               <div className="space-y-2">
                 {salvagedItems.map((item) => (
